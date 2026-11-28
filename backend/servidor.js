@@ -503,9 +503,9 @@ app.get('/listarvendas', (req, res) => {
                 marca: linha[2],
                 modelo: linha[3],
                 idcliente: linha[4],
-                cliente: linha[5],
+                nomecliente: linha[5],
                 idvendedor: linha[6],
-                vendedor: linha[7],
+                nomevendedor: linha[7],
                 datavenda: linha[8]
             }))
             : [];

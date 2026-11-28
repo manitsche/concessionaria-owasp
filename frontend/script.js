@@ -551,6 +551,80 @@ formularioVenda.addEventListener('submit', async (evento) => {
 });
 
 // ==================================================
+// LISTAGENS - CARROS VENDIDOS E DISPONÍVEIS
+// ==================================================
+
+const categoriaProduto = document.getElementById('categoriaProduto');
+const btnSelecionarListagem = document.getElementById('btnSelecionarListagem');
+const resultadoListagem = document.getElementById('resultadoListagem');
+
+btnSelecionarListagem.addEventListener('click', async () => {
+    const categoria = categoriaProduto.value;
+
+    resultadoListagem.innerHTML = '';
+
+    if (!categoria) {
+        resultadoListagem.textContent = 'Selecione um tipo de listagem.';
+        return;
+    }
+
+    try {
+        let resposta;
+        let carros;
+
+        if (categoria === 'carros_disponiveis') {
+            resposta = await fetch(`${API}/listarcarros`);
+
+            if (!resposta.ok) {
+                throw new Error('Erro ao buscar carros disponíveis.');
+            }
+
+            carros = await resposta.json();
+
+        } else if (categoria === 'carros_vendidos') {
+            resposta = await fetch(`${API}/listarvendas`);
+
+            if (!resposta.ok) {
+                throw new Error('Erro ao buscar carros vendidos.');
+            }
+
+            carros = await resposta.json();
+        }
+
+        if (carros.length === 0) {
+            resultadoListagem.textContent =
+                categoria === 'carros_vendidos'
+                    ? 'Nenhum carro vendido encontrado.'
+                    : 'Nenhum carro disponível encontrado.';
+
+            return;
+        }
+
+        carros.forEach(carro => {
+            const item = document.createElement('div');
+            item.className = 'carro_item';
+
+            const informacoes = document.createElement('div');
+
+            if (categoria === 'carros_vendidos') {
+                informacoes.textContent =
+                    `${carro.marca} ${carro.modelo} | Cliente: ${carro.cliente} | Vendedor: ${carro.vendedor} | Data da venda: ${carro.datavenda}`;
+            } else {
+                informacoes.textContent =
+                    `${carro.marca} ${carro.modelo} | ${carro.ano} | ${carro.cor} | Placa: ${carro.placa} | R$ ${Number(carro.preco).toFixed(2)} | ${carro.status}`;
+            }
+
+            item.appendChild(informacoes);
+            resultadoListagem.appendChild(item);
+        });
+
+    } catch (erro) {
+        resultadoListagem.textContent = 'Erro ao carregar a listagem.';
+        console.error(erro);
+    }
+});
+
+// ==================================================
 // CONTROLE DAS ABAS
 // ==================================================
 
