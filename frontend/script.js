@@ -1,4 +1,3 @@
-
 const API = 'http://localhost:3000';
 
 // ==================================================
@@ -450,6 +449,108 @@ async function deletarVendedor(id) {
 }
 
 // ==================================================
+// VENDAS - CARREGAR CAIXAS DE SELEÇÃO
+// ==================================================
+
+const carroVenda = document.getElementById('carroVenda');
+const clienteVenda = document.getElementById('clienteVenda');
+const vendedorVenda = document.getElementById('vendedorVenda');
+
+async function carregarOpcoesVenda() {
+    try {
+        const [resCarros, resClientes, resVendedores] = await Promise.all([
+            fetch(`${API}/listarcarros`),
+            fetch(`${API}/listarclientes`),
+            fetch(`${API}/listarvendedores`)
+        ]);
+
+        if (!resCarros.ok || !resClientes.ok || !resVendedores.ok) {
+            throw new Error('Erro ao buscar dados para a venda.');
+        }
+
+        const carros = await resCarros.json();
+        const clientes = await resClientes.json();
+        const vendedores = await resVendedores.json();
+
+        carroVenda.innerHTML = '<option value="">-- Selecione --</option>';
+        clienteVenda.innerHTML = '<option value="">-- Selecione --</option>';
+        vendedorVenda.innerHTML = '<option value="">-- Selecione --</option>';
+
+        carros
+            .filter(carro => carro.status === 'Disponível')
+            .forEach(carro => {
+                const opcao = document.createElement('option');
+                opcao.value = carro.idcarro;
+                opcao.textContent = `${carro.marca} ${carro.modelo} - ${carro.placa}`;
+                carroVenda.appendChild(opcao);
+            });
+
+        clientes.forEach(cliente => {
+            const opcao = document.createElement('option');
+            opcao.value = cliente.idcliente;
+            opcao.textContent = cliente.nome;
+            clienteVenda.appendChild(opcao);
+        });
+
+        vendedores.forEach(vendedor => {
+            const opcao = document.createElement('option');
+            opcao.value = vendedor.idvendedor;
+            opcao.textContent = vendedor.nome;
+            vendedorVenda.appendChild(opcao);
+        });
+
+    } catch (erro) {
+        console.error(erro);
+        alert('Erro ao carregar as opções para realizar a venda.');
+    }
+}
+
+// ==================================================
+// VENDAS - REALIZAR VENDA
+// ==================================================
+
+const formularioVenda = document.getElementById('formularioVenda');
+const resultadoVendas = document.getElementById('resultadoVendas');
+
+formularioVenda.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+
+    const venda = {
+        idcarro: carroVenda.value,
+        idcliente: clienteVenda.value,
+        idvendedor: vendedorVenda.value
+    };
+
+    try {
+        const resposta = await fetch(`${API}/cadastrarvenda`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(venda)
+        });
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok) {
+            alert(resultado.erro || 'Erro ao realizar venda.');
+            return;
+        }
+
+        alert(resultado.mensagem || 'Venda realizada com sucesso!');
+
+        formularioVenda.reset();
+
+        await carregarOpcoesVenda();
+        await listarCarros();
+
+    } catch (erro) {
+        alert('Não foi possível conectar ao servidor.');
+        console.error(erro);
+    }
+});
+
+// ==================================================
 // CONTROLE DAS ABAS
 // ==================================================
 
@@ -473,6 +574,7 @@ abas.forEach(aba => {
         if (nomeAba === 'carros') listarCarros();
         if (nomeAba === 'clientes') listarClientes();
         if (nomeAba === 'vendedores') listarVendedores();
+        if (nomeAba === 'vendas') carregarOpcoesVenda();
     });
 });
 

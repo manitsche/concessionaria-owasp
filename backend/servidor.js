@@ -24,6 +24,7 @@ app.get('/listarcarros', (req, res) => {
         const resultado = db.exec(`
             SELECT idcarro, marca, modelo, ano, cor, placa, preco, status
             FROM Carros
+            WHERE status = 'Disponível'
             ORDER BY idcarro DESC
         `);
 
@@ -505,7 +506,7 @@ app.get('/listarvendas', (req, res) => {
                 cliente: linha[5],
                 idvendedor: linha[6],
                 vendedor: linha[7],
-                data_venda: linha[8]
+                datavenda: linha[8]
             }))
             : [];
 
