@@ -7,19 +7,25 @@ const { conectarBanco, salvarBanco } = require('./banco');
 const app = express();
 const PORTA = 3000;
 
-// Configurações de segurança e recebimento de dados
+// Controle de segurança e políticas de permissão enviadas pelo servidor no cabeçalho HTTP
 
-app.use(helmet({
-    permissionsPolicy: {
-        directives: {
-            camera: [],
-            microphone: [],
-            geolocation: [],
-            payment: [],
-            usb: []
-        }
-    }
-}));
+/*
+app.use(helmet());
+
+app.use((req, res, next) => {
+    res.setHeader(
+        'Permissions-Policy',
+        'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
+    );
+
+    next();
+});
+*/
+
+app.use(cors());
+app.use(express.json());
+
+app.use(express.static(path.join(__dirname, '../frontend')));
 
 app.use(cors());
 app.use(express.json());
