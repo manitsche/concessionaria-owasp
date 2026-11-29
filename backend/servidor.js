@@ -7,12 +7,24 @@ const { conectarBanco, salvarBanco } = require('./banco');
 const app = express();
 const PORTA = 3000;
 
-app.use(express.static(path.join(__dirname, '../frontend')));
-
 // Configurações de segurança e recebimento de dados
-app.use(helmet());
+
+app.use(helmet({
+    permissionsPolicy: {
+        directives: {
+            camera: [],
+            microphone: [],
+            geolocation: [],
+            payment: [],
+            usb: []
+        }
+    }
+}));
+
 app.use(cors());
 app.use(express.json());
+
+app.use(express.static(path.join(__dirname, '../frontend')));
 
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../frontend/index.html'));
