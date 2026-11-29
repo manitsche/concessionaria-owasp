@@ -1,8 +1,6 @@
 const API = 'http://localhost:3000';
 
-// ==================================================
-// CARROS
-// ==================================================
+// Carros
 
 const listaCarros = document.getElementById('listaCarros');
 const formularioCarro = document.getElementById('formularioCarro');
@@ -154,9 +152,7 @@ async function deletarCarro(id) {
     }
 }
 
-// ==================================================
-// CLIENTES
-// ==================================================
+// Clientes
 
 const listaClientes = document.getElementById('listaClientes');
 const formularioCliente = document.getElementById('formularioCliente');
@@ -301,9 +297,7 @@ async function deletarCliente(id) {
     }
 }
 
-// ==================================================
-// VENDEDORES
-// ==================================================
+// Vendedores
 
 const listaVendedores = document.getElementById('listaVendedores');
 const formularioVendedor = document.getElementById('formularioVendedor');
@@ -448,9 +442,7 @@ async function deletarVendedor(id) {
     }
 }
 
-// ==================================================
-// VENDAS - CARREGAR CAIXAS DE SELEÇÃO
-// ==================================================
+// Vendas
 
 const carroVenda = document.getElementById('carroVenda');
 const clienteVenda = document.getElementById('clienteVenda');
@@ -505,10 +497,6 @@ async function carregarOpcoesVenda() {
     }
 }
 
-// ==================================================
-// VENDAS - REALIZAR VENDA
-// ==================================================
-
 const formularioVenda = document.getElementById('formularioVenda');
 const resultadoVendas = document.getElementById('resultadoVendas');
 
@@ -550,9 +538,7 @@ formularioVenda.addEventListener('submit', async (evento) => {
     }
 });
 
-// ==================================================
-// LISTAGENS - CARROS VENDIDOS E DISPONÍVEIS
-// ==================================================
+// Listagens
 
 const categoriaProduto = document.getElementById('categoriaProduto');
 const btnSelecionarListagem = document.getElementById('btnSelecionarListagem');
@@ -624,9 +610,7 @@ btnSelecionarListagem.addEventListener('click', async () => {
     }
 });
 
-// ==================================================
-// CONTROLE DAS ABAS
-// ==================================================
+// Controle de abas
 
 const abas = document.querySelectorAll('.tabs_wrap ul li');
 const secoes = document.querySelectorAll('.form_section');

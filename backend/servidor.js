@@ -1,4 +1,3 @@
-
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
@@ -8,7 +7,7 @@ const app = express();
 const PORTA = 3000;
 
 // Configurações de segurança e recebimento de dados
-app.use(helmet());
+// app.use(helmet());
 app.use(cors());
 app.use(express.json());
 
@@ -16,9 +15,7 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../frontend/index.html'));
 }); 
 
-// ==================================================
-// CARROS
-// ==================================================
+// Métodos referentes a carros
 
 // Listar todos os carros
 app.get('/listarcarros', (req, res) => {
@@ -185,9 +182,7 @@ app.delete('/deletarcarro/:id', (req, res) => {
     }
 });
 
-// ==================================================
-// CLIENTES
-// ==================================================
+// Metodos referentes a clientes
 
 // Listar todos os clientes
 app.get('/listarclientes', (req, res) => {
@@ -329,9 +324,7 @@ app.delete('/deletarcliente/:id', (req, res) => {
     }
 });
 
-// ==================================================
-// VENDEDORES
-// ==================================================
+// Metodos referentes a vendedores
 
 // Listar todos os vendedores
 app.get('/listarvendedores', (req, res) => {
@@ -473,9 +466,7 @@ app.delete('/deletarvendedor/:id', (req, res) => {
     }
 });
 
-// ==================================================
-// VENDAS
-// ==================================================
+// Metodos referentes a vendas
 
 // Listar todas as vendas
 app.get('/listarvendas', (req, res) => {
@@ -756,9 +747,7 @@ app.delete('/deletarvenda/:id', (req, res) => {
     }
 });
 
-// ==================================================
-// INICIALIZAÇÃO DO SERVIDOR
-// ==================================================
+// Inicialização do servidor
 
 async function iniciarServidor() {
     try {
