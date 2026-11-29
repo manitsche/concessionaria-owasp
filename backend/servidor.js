@@ -7,6 +7,8 @@ const { conectarBanco, salvarBanco } = require('./banco');
 const app = express();
 const PORTA = 3000;
 
+app.use(express.static(path.join(__dirname, '../frontend')));
+
 // Configurações de segurança e recebimento de dados
 // app.use(helmet());
 app.use(cors());
