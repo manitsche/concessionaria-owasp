@@ -85,3 +85,9 @@ Criar tunelamento para consultar o projeto no SecurityHeaders (abrir mais uma ab
 ```
 ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -R 80:localhost:3000 nokey@localhost.run
 ```
+
+Verificar cabeçalho enviado pelo terminal
+
+```
+curl -I http://localhost:3000
+```
